@@ -186,8 +186,9 @@ function renderGift(data) {
   });
 
   collage.replaceChildren();
+  collage.classList.toggle('is-solo', files.length === 1);
   files.forEach((item, index) => collage.append(renderItem(item, index)));
-  collageHint.hidden = files.length === 0;
+  collageHint.hidden = files.length < 2;
 }
 
 function renderMessage(text) {

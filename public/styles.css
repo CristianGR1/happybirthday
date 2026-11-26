@@ -277,11 +277,11 @@ body.mode-gift {
 }
 
 #message p {
-  max-width: 38rem;
+  max-width: 34rem;
   margin: 0 auto 1rem;
   font-size: 1.125rem;
   line-height: 1.75;
-  text-align: left;
+  text-align: center;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -309,6 +309,39 @@ body.mode-gift {
 }
 
 .collage:empty { display: none; }
+
+.collage.is-solo {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+.collage.is-solo .polaroid {
+  --tilt: 0deg;
+  width: min(86vw, 380px);
+  padding: 12px 12px 34px;
+  box-shadow: 0 22px 50px rgba(68, 36, 24, 0.16);
+}
+
+.collage.is-solo .polaroid::before {
+  top: -11px;
+  width: 72px;
+  height: 18px;
+}
+
+.collage.is-solo .frame {
+  aspect-ratio: 9 / 16;
+  min-height: 0;
+}
+
+.collage.is-solo .play {
+  width: 68px;
+  height: 68px;
+}
+
+.collage.is-solo .play::before {
+  border-width: 12px 0 12px 20px;
+}
 
 .polaroid {
   --tilt: 0.4deg;
