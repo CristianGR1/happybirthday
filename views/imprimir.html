@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Imprimir tarjeta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/print.css">
+</head>
+<body>
+  <div class="admin only-screen">
+    <div class="admin-inner">
+      <h1>Tarjeta para imprimir</h1>
+      <p>Imprime esta hoja en A4, recorta la tarjeta por las marcas y envíala. Quien la reciba solo tiene que abrir la cámara del teléfono y apuntar al código.</p>
+      %%AVISO_ENVIO%%
+      %%BLOQUE_PALABRA%%
+      <p class="url"><span>El código abre</span> <strong>%%URL_PUBLICA%%</strong></p>
+      <ul>
+        <li>Papel A4, márgenes en ninguno y escala al 100%.</li>
+        <li>Si quieres el fondo crema, activa “Gráficos de fondo”.</li>
+        <li>Para una papelería, en imprimir elige Guardar como PDF.</li>
+        <li>Antes de enviarla, escanéala con datos móviles, sin el wifi de casa, y comprueba que pide la contraseña.</li>
+      </ul>
+      <div class="admin-actions">
+        <button type="button" id="print">%%TEXTO_BOTON%%</button>
+        <a href="/qr.png" download="qr-para-imprimir.png">Descargar solo el QR</a>
+      </div>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="ticket">
+      <span class="crop tl" aria-hidden="true"></span>
+      <span class="crop tr" aria-hidden="true"></span>
+      <span class="crop bl" aria-hidden="true"></span>
+      <span class="crop br" aria-hidden="true"></span>
+      <article class="card">
+        %%MARCA_PRUEBA%%
+        <p class="ornament" aria-hidden="true"><span></span>✦<span></span></p>
+        <h1>%%TITULO_TARJETA%%</h1>
+        <div class="qr">
+          <img src="/qr.png" alt="Código QR para abrir el regalo" width="900" height="900">
+        </div>
+        <p class="note">%%TEXTO_TARJETA%%</p>
+        <p class="hint">%%PISTA_TARJETA%%</p>
+      </article>
+    </div>
+  </div>
+  <script src="/print.js" defer></script>
+</body>
+</html>

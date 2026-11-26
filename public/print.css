@@ -1,0 +1,239 @@
+:root { color-scheme: light; }
+
+* , *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: #d7d0c8;
+  color: #2c1810;
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.admin {
+  background: #241714;
+  color: #f6efe6;
+  padding: 22px 20px 20px;
+}
+
+.admin-inner { max-width: 760px; margin: 0 auto; }
+
+.admin h1 {
+  margin: 0 0 8px;
+  color: #f6efe6;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+}
+
+.admin p { margin: 0 0 12px; }
+
+.admin ul {
+  margin: 0 0 14px;
+  padding-left: 18px;
+}
+
+.admin li + li { margin-top: 4px; }
+
+.warn {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f4d7a2;
+  color: #3d2913;
+}
+
+.secret {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fbf6ef;
+  color: #2c1810;
+}
+
+.secret strong { font-size: 1.05rem; }
+
+.url strong {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin button,
+.admin a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin button {
+  border: 0;
+  background: #f3eadf;
+  color: #2c1810;
+}
+
+.admin a {
+  border: 1px solid rgba(243, 234, 223, 0.45);
+  color: #f3eadf;
+}
+
+.sheet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket {
+  position: relative;
+  width: 100mm;
+  height: 150mm;
+}
+
+.card {
+  width: 100mm;
+  height: 150mm;
+  padding: 8mm 7mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5mm;
+  border: 0.35mm solid #a68456;
+  background: #fbf6ef;
+  color: #2c1810;
+  text-align: center;
+}
+
+.proof {
+  margin: 0;
+  color: #8f2d36;
+  font-size: 8.5pt;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 0;
+  color: #a68456;
+  font-size: 11pt;
+}
+
+.ornament span {
+  width: 16mm;
+  height: 0.25mm;
+  background: currentColor;
+}
+
+.card h1 {
+  max-width: 84mm;
+  margin: 0;
+  color: #2c1810;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24pt;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.qr {
+  width: 62mm;
+  height: 62mm;
+  background: #fff;
+}
+
+.qr img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+.note,
+.hint { margin: 0; }
+
+.note {
+  max-width: 78mm;
+  font-size: 11pt;
+  line-height: 1.3;
+}
+
+.hint {
+  max-width: 76mm;
+  color: #5e4a3c;
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+.crop {
+  position: absolute;
+  width: 6mm;
+  height: 6mm;
+  color: #222;
+}
+
+.crop.tl { top: -4mm; left: -4mm; border-top: 0.25mm solid; border-left: 0.25mm solid; }
+.crop.tr { top: -4mm; right: -4mm; border-top: 0.25mm solid; border-right: 0.25mm solid; }
+.crop.bl { bottom: -4mm; left: -4mm; border-bottom: 0.25mm solid; border-left: 0.25mm solid; }
+.crop.br { bottom: -4mm; right: -4mm; border-bottom: 0.25mm solid; border-right: 0.25mm solid; }
+
+@media screen {
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto 40px;
+    background: #fff;
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.16);
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  .only-screen { display: none !important; }
+
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+  }
+
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    box-shadow: none;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .card,
+  .qr,
+  .proof {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
