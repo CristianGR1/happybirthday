@@ -249,6 +249,8 @@ app.use((err, req, res, next) => {
   if (!res.headersSent) res.status(500).json({ ok: false });
 });
 
+// Listed so the published site includes the gift files.
+fs.readdirSync(new URL('./media/', import.meta.url));
 const initialCount = listMedia().length;
 logGallery(initialCount);
 
